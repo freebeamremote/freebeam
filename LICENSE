@@ -1,0 +1,72 @@
+Freebeam: End-User License Agreement (Freeware)
+
+Copyright (c) 2026 Knutwurst. All rights reserved.
+Contact: https://github.com/freebeamremote/freebeam/issues
+
+1. Scope
+   This agreement covers the Freebeam application in binary form, its documentation and
+   any updates I publish ("the Software"). By installing or using the Software you accept
+   these terms. If you do not accept them, do not install or use the Software.
+
+2. License
+   The Software is freeware. I grant you a free, non-exclusive, non-transferable license
+   to install and use it on any number of computers you own or control, for private and
+   commercial purposes.
+
+3. Closed source, sharing
+   The Software is closed source. You may share unmodified copies of the official release
+   files free of charge, with this license and a link to
+   https://github.com/freebeamremote/freebeam/releases. You may not sell the Software,
+   bundle it with paid products, or offer it through a store or download portal that
+   charges for it or wraps it in its own installer.
+
+4. Restrictions
+   Except where the law allows it without the possibility of contractual exclusion (in
+   particular sections 69d and 69e of the German Copyright Act, UrhG), you may not modify,
+   decompile, disassemble or reverse engineer the Software, remove its copyright or
+   "not affiliated with Logitech" notices, or publish modified versions.
+
+5. Third-party components
+   The Software contains open-source components, among them Qt and Qt for Python (PySide6)
+   under the GNU LGPL v3. Their own licenses apply to them and take precedence over this
+   agreement. THIRD-PARTY-NOTICES.md in the repository above lists them with their
+   licenses. Nothing in this agreement restricts the rights the LGPL gives you, including
+   the right to replace the LGPL libraries with modified versions.
+
+6. Logitech
+   Freebeam is an independent project. It is not affiliated with, endorsed by or sponsored
+   by Logitech. Logitech, Logi, Harmony and their logos are trademarks or registered
+   trademarks of Logitech Europe S.A. and/or its affiliates in the United States and/or
+   other countries. The Software names Logitech Harmony products only to say which remotes
+   it works with. Device data you fetch from Logitech with your own account stays on your
+   computer and is subject to Logitech's terms.
+
+7. No warranty
+   The Software is free and provided as is. To the extent the law permits, I give no
+   warranty that it is free of errors, works with your remote, or suits a particular
+   purpose. Back up your remote's configuration before you write to it.
+
+8. Liability
+   I am liable without limitation for intent and gross negligence, for injury to life,
+   body or health, and under the German Product Liability Act. In all other cases I am not
+   liable, as is customary for a gift (section 521 BGB). To the extent the law permits, this
+   includes damage to remotes, other devices and data.
+
+9. Donations
+   Donations are voluntary. They create no purchase, no support contract and no other
+   claim, and they unlock nothing.
+
+10. Privacy
+   The Software keeps its data on your computer and sends nothing to me. It contacts
+   Logitech's servers only when you sign in with your own Logitech account to fetch device
+   data.
+
+11. Termination
+   This license ends automatically if you breach it. You must then delete all copies of
+   the Software.
+
+12. Governing law
+   German law applies, excluding the UN Convention on Contracts for the International Sale
+   of Goods. If you are a consumer, this does not take away the protection of the mandatory
+   law of the country where you live. If a provision of this agreement is invalid, the rest
+   stays in force.
