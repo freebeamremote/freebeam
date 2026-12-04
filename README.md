@@ -132,11 +132,11 @@ xattr -dr com.apple.quarantine "/Applications/Freebeam.app"
 ```
 
 Or download and install in Terminal. A file that `curl` downloads carries no quarantine flag,
-so macOS opens the app without the warning. `V` is the version;
-`$(uname -m)` picks the Apple Silicon or Intel build:
+so macOS opens the app without the warning. The first line asks GitHub for the newest
+release's version; `$(uname -m)` picks the Apple Silicon or Intel build:
 
 ```bash
-V=0.0.1
+V=$(curl -fsSL https://api.github.com/repos/freebeamremote/freebeam/releases | tr , '\n' | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p' | head -n 1)
 curl -fL -o /tmp/Freebeam.dmg \
   "https://github.com/freebeamremote/freebeam/releases/download/v$V/Freebeam-$V-macOS-$(uname -m).dmg" &&
 hdiutil attach -nobrowse -quiet -mountpoint /tmp/freebeam-dmg /tmp/Freebeam.dmg &&
