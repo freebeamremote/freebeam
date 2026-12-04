@@ -186,10 +186,9 @@ computer and holds only what the app fetched with the user's own sign-in.
 **Why is the source code closed?**
 The license is not decided yet. Until then, only the finished app is published.
 
-**Why is it free?**
-Freebeam exists to keep Logitech Harmony remotes running. Donations on
-[Ko-fi](https://ko-fi.com/knutwurst) buy further Logitech Harmony models for testing. A donation
-unlocks nothing; everyone gets the same app.
+**Does a donation unlock anything?**
+No, everyone gets the same app. Donations on [Ko-fi](https://ko-fi.com/knutwurst) buy further
+Logitech Harmony models for testing, so more of them can sync.
 
 **Linux?**
 Not yet.
@@ -209,7 +208,7 @@ Freebeam is an independent project. It is not affiliated with, endorsed by or sp
 Logitech. The app names Logitech Harmony products only to say which remotes it works with.
 Logitech, Logi, Harmony and their logos are trademarks or registered trademarks of Logitech Europe S.A. and/or its affiliates in the United States and/or other countries.
 
-The app is free to use under the terms in [LICENSE](LICENSE). It comes without warranty.
+The terms of use are in [LICENSE](LICENSE). The app comes without warranty.
 It contains open-source components; [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists them
 with their licenses.
 
