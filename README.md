@@ -27,11 +27,11 @@
 > **Public beta.** Connect, backup and sync are confirmed on a real Logitech Harmony Touch. Restore
 > from the app, IR learning and Full Reset have not run on hardware yet. Other remotes open in
 > the editor, but the app refuses to write to them until someone tests them. Make a backup
-> first. Expect bugs, and tell me about them.
+> first. Bug reports go to the [issues](https://github.com/freebeamremote/freebeam/issues).
 
 ## Why this exists
 
-Logitech still runs the servers for its Harmony remotes. The software that talks to them is the problem:
+Logitech still runs the servers for its Logitech Harmony remotes. The software that talks to them got old:
 
 - **On a Mac** the official app is an Intel build from January 2022. On Apple Silicon it runs
   only through Rosetta 2, and Apple has announced that macOS 27 is the last release with full
@@ -39,13 +39,12 @@ Logitech still runs the servers for its Harmony remotes. The software that talks
 - **On Windows** the official app is a shell around Microsoft Silverlight, which lost all
   support on 12 October 2021.
 - **Both** load their interface from Logitech's servers and need an online account. Every
-  change goes through the cloud, it takes a while, and when the servers had outages, nobody
-  could sync at all.
+  change goes through the cloud, it takes a while, and during server outages no remote could
+  sync at all.
 
-I own a Logitech Harmony Touch and wanted to keep using it. So I took the USB protocol and the
-configuration format apart and wrote a replacement: native, current, and offline.
-Freebeam builds the remote's configuration on your computer and writes it over USB.
-No server sits in between.
+Freebeam skips that round trip. It builds the remote's configuration on the computer and writes
+it straight over USB, with its own implementation of the USB protocol and the configuration
+format. No server sits in between.
 
 ## Features
 
@@ -54,26 +53,26 @@ No server sits in between.
   touch-screen buttons, sequences (macros), screen order, duplicate an activity
 - Devices: power settings, inputs, delays, command repeats, channel numbers, device versions,
   learn commands from the original remote (IR learning, experimental)
-- Favorite channels with your own logos, remote language, background pictures, country and time
+- Favorite channels with custom logos, remote language, background pictures, country and time
   zone (some of these are held back from sync until they pass a hardware test, see below)
 - Set up a remote step by step: connect, add devices, create activities, sync
 
 **Sync and safety**
 - Sync over USB in about 20 seconds, measured on a Logitech Harmony Touch
 - The app writes only what changed. Undo and redo for every step, and a list of pending changes
-  before you sync
+  before every sync
 - A consistency check refuses a configuration with broken references before anything reaches
   the remote
 - Backups read the complete configuration from the remote itself. Each backup is one ZIP file
   with a SHA-256 checksum of every part; the app checks it before any restore
-- Changes made on the remote's own menus are picked up on connect, so you don't lose them
+- Changes made in the remote's own menus are picked up on connect and kept
 
 **Comfort**
 - 13 languages: English, German, French, Spanish, Dutch, Italian, Danish, Swedish, Finnish,
   Portuguese, Polish, Norwegian and Russian
 - Drag and drop in every list, multi-select for touch buttons, a short "Undo" note instead of
   "Are you sure?" dialogs for anything Undo can bring back
-- Auto-connect when you plug the remote in
+- Connects by itself when the remote is plugged in
 
 ## Supported remotes
 
@@ -83,8 +82,8 @@ No server sits in between.
 | Logitech Harmony 600, 650, 665, 700, 800, One, Elite, Elite Plus, Touch Plus, Ultimate, Ultimate One, Ultimate Home, Touch with Hub, Ultimate One with Hub | Open and edit; sync locked until someone tests it |
 | Logitech Harmony Home Control, Smart Control | View only: these sync through their hub, not over USB |
 
-Do you own one of the locked models and want to help? Open an
-[issue](https://github.com/freebeamremote/freebeam/issues) and tell me which one.
+A hardware test unlocks sync for a locked model. Owners of one can open an
+[issue](https://github.com/freebeamremote/freebeam/issues) with the model name.
 
 ## Screenshots
 
@@ -95,8 +94,9 @@ Do you own one of the locked models and want to help? Open an
 
 ## Download
 
-Get the latest build from the
-[Releases page](https://github.com/freebeamremote/freebeam/releases/latest).
+The [website](https://freebeamremote.github.io/#download) starts the download for each system
+directly. All files and older versions are on the
+[Releases page](https://github.com/freebeamremote/freebeam/releases).
 
 | System | File |
 |---|---|
@@ -104,13 +104,12 @@ Get the latest build from the
 | macOS 12 or newer, Intel | `Freebeam-<version>-macOS-x86_64.dmg` |
 | Windows 10 or 11, 64-bit | `Freebeam-<version>-Windows-x64.zip` |
 
-Each release lists the SHA-256 checksum of every file. You also need the USB cable of your
+Each release lists the SHA-256 checksum of every file. Also needed: the USB cable of the
 remote.
 
 ## Install
 
-I don't pay for Apple and Microsoft code-signing certificates, so both systems warn you the
-first time you open the app. The app is the same; only the warning differs.
+Freebeam is not signed by Apple or Microsoft. To open it the first time:
 
 ### macOS
 
@@ -124,7 +123,7 @@ To install by hand:
 1. Open the `.dmg` and drag **Freebeam** into **Applications**.
 2. Open it. macOS says it cannot check the app.
 3. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
-   On macOS 12 to 14 you can also right-click the app, choose **Open**, then **Open** again.
+   On macOS 12 to 14, a right-click on the app, **Open**, then **Open** again works as well.
 
 Or remove the quarantine flag in Terminal:
 
@@ -133,7 +132,7 @@ xattr -dr com.apple.quarantine "/Applications/Freebeam.app"
 ```
 
 Or download and install in Terminal. A file that `curl` downloads carries no quarantine flag,
-so macOS opens the app without the warning. Set `V` to the version you want;
+so macOS opens the app without the warning. `V` is the version;
 `$(uname -m)` picks the Apple Silicon or Intel build:
 
 ```bash
@@ -148,61 +147,60 @@ open /Applications/Freebeam.app
 
 ### Windows
 
-1. Unzip the file to a folder of your choice, for example `C:\Program Files\Freebeam`.
+1. Unzip the file into a folder, for example `C:\Program Files\Freebeam`.
 2. Start `Freebeam.exe`.
 3. SmartScreen shows "Windows protected your PC". Click **More info**, then **Run anyway**.
 
 ## First steps
 
-1. Plug in your remote. The app connects by itself.
-2. Go to **Backup & Restore** and make a backup. It takes a minute and protects you.
-3. Edit what you like. Your changes wait in the pending list.
+1. Plug in the remote. The app connects by itself.
+2. Open **Backup & Restore** and click **Create backup**. It takes about a minute and keeps a way back.
+3. Edit the setup. Changes wait in the pending list.
 4. Click **Sync**.
 
 ## FAQ
 
-**Do I need a Logitech account?**
-Not to edit and sync. You need your own Logitech sign-in only for one thing: looking up a device
-model the app has never seen, because the device database lives on Logitech's servers. The app
-stores what it fetches in a local database on your computer. Without a sign-in you can still
-teach commands from your original remote.
+**Is a Logitech account needed?**
+Not for editing and syncing. A Logitech sign-in is needed for one thing: looking up a device
+model the app has not seen yet, because the device database lives on Logitech's servers. The app
+keeps what it fetched in a local database on the computer. Without a sign-in, commands can still
+be learned from the original remote.
 
-**Are the Logitech servers shut down?**
-No. Logitech still runs them. Freebeam just doesn't need them for editing and syncing.
+**Did Logitech shut down the servers?**
+No. Logitech still runs them. Freebeam does not need them for editing and syncing.
 
-**Can this break my remote?**
-I run backup and sync on my own Logitech Harmony Touch all the time. The app checks every configuration
-before it writes, and it refuses to write to models nobody has tested. Software can
-still have bugs, so make a backup before your first sync. You use the app at your own risk.
+**Can this break a remote?**
+Backup and sync run on a Logitech Harmony Touch every day. The app checks every configuration
+before it writes and refuses to write to models nobody has tested. Software can still have bugs,
+so make a backup before the first sync. Use at your own risk.
 
-**Can I go back to Logitech's software?**
-Yes. Logitech's software keeps its own copy of your setup in your Logitech account and doesn't
-know about changes you made here. If you sync from Logitech's software later, it may overwrite
-those changes.
+**Can the remote go back to Logitech's software?**
+Yes. Logitech's software keeps its own copy of the setup in the Logitech account and does not see
+changes made in Freebeam. A later sync from Logitech's software can overwrite them.
 
 **Does the app ship Logitech firmware, pictures or device data?**
-No. The download contains my own code and my own artwork. The device database stays on your
-computer and holds only what you fetched with your own sign-in.
+No. The download contains Freebeam's own code and drawings. The device database stays on the
+computer and holds only what the app fetched with the user's own sign-in.
 
-**Why isn't the source code public?**
-I haven't decided on a license yet. For now I publish binaries only.
+**Why is the source code closed?**
+The license is not decided yet. Until then, only the finished app is published.
 
 **Why is it free?**
-I built it for my own remote and want other owners to keep theirs running. If it saves yours, a
-[coffee on Ko-fi](https://ko-fi.com/knutwurst) helps me buy other Logitech Harmony models for testing.
-Donating unlocks nothing extra; everyone gets the same app.
+Freebeam exists to keep Logitech Harmony remotes running. Donations on
+[Ko-fi](https://ko-fi.com/knutwurst) buy further Logitech Harmony models for testing. A donation
+unlocks nothing; everyone gets the same app.
 
 **Linux?**
 Not yet.
 
-**I found a bug.**
-Open an [issue](https://github.com/freebeamremote/freebeam/issues) with your
-remote model, your system and what happened. **Help → Show Log Folder** in the app opens the log
-file; attach it, after a look for anything you don't want to share.
+**Where do bug reports go?**
+To the [issues](https://github.com/freebeamremote/freebeam/issues), with the remote model, the
+system and what happened. **Help → Show Log Folder** in the app opens the log file; it helps to
+attach it after checking it for anything private.
 
 ## Support the project
 
-[![Support me on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20me-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/knutwurst)
+[![Donate on Ko-fi](https://img.shields.io/badge/Ko--fi-Donate-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/knutwurst)
 
 ## Legal
 
