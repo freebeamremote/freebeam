@@ -27,7 +27,9 @@ libraries: in the macOS app they sit in `Freebeam.app/Contents/MacOS/` (the `Qt*
 `Freebeam.exe`. You may replace them with your own build of the same version. Ask in the
 [issues](https://github.com/freebeamremote/freebeam/issues) if you need help with that.
 
-The full license texts are on the linked pages.
+The app carries the full license texts in its `licenses` folder: on macOS in
+`Freebeam.app/Contents/Resources/licenses/`, on Windows in `Freebeam\licenses\` next to
+`Freebeam.exe`.
 
 Logitech, Logi and Harmony are trademarks or registered trademarks of Logitech Europe S.A.
 and/or its affiliates. Freebeam contains no Logitech software, firmware or images.
