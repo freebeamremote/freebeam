@@ -98,13 +98,15 @@ The [website](https://freebeamremote.github.io/#download) starts the download fo
 directly. All files and older versions are on the
 [Releases page](https://github.com/freebeamremote/freebeam/releases).
 
-| System | File |
+| System | Newest version |
 |---|---|
-| macOS 12 or newer, Apple Silicon (M1 and later) | `Freebeam-<version>-macOS-arm64.dmg` |
-| macOS 12 or newer, Intel | `Freebeam-<version>-macOS-x86_64.dmg` |
-| Windows 10 or 11, 64-bit | `Freebeam-<version>-Windows-x64.zip` |
+| macOS 12 or newer, Apple Silicon (M1 and later) | [Freebeam-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/latest/download/Freebeam-macOS-arm64.dmg) |
+| macOS 12 or newer, Intel | [Freebeam-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/latest/download/Freebeam-macOS-x86_64.dmg) |
+| Windows 10 or 11, 64-bit | [Freebeam-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/latest/download/Freebeam-Windows-x64.zip) |
 
-Each release lists the SHA-256 checksum of every file. Also needed: the USB cable of the
+Each release holds the same files twice: with the version in the name
+(`Freebeam-<version>-macOS-arm64.dmg`, …) and without it, for the links above. It lists the
+SHA-256 checksum of every file. Also needed: the USB cable of the
 remote.
 
 ## Install
@@ -132,13 +134,12 @@ xattr -dr com.apple.quarantine "/Applications/Freebeam.app"
 ```
 
 Or download and install in Terminal. A file that `curl` downloads carries no quarantine flag,
-so macOS opens the app without the warning. The first line asks GitHub for the newest
-release's version; `$(uname -m)` picks the Apple Silicon or Intel build:
+so macOS opens the app without the warning. `$(uname -m)` picks the Apple Silicon or Intel
+build of the newest version:
 
 ```bash
-V=$(curl -fsSL https://api.github.com/repos/freebeamremote/freebeam/releases | tr , '\n' | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p' | head -n 1)
 curl -fL -o /tmp/Freebeam.dmg \
-  "https://github.com/freebeamremote/freebeam/releases/download/v$V/Freebeam-$V-macOS-$(uname -m).dmg" &&
+  "https://github.com/freebeamremote/freebeam/releases/latest/download/Freebeam-macOS-$(uname -m).dmg" &&
 hdiutil attach -nobrowse -quiet -mountpoint /tmp/freebeam-dmg /tmp/Freebeam.dmg &&
 ditto /tmp/freebeam-dmg/Freebeam.app /Applications/Freebeam.app &&
 hdiutil detach -quiet /tmp/freebeam-dmg &&
