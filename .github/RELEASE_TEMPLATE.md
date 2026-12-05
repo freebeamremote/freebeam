@@ -2,12 +2,14 @@
 Template for a GitHub release. Copy it into the release text and fill in the brackets.
 Title: Freebeam [VERSION]
 Tag:   v[VERSION]
-Leave "Set as a pre-release" unticked: the website, the README and the Terminal install command
-link to releases/latest/download/<file>, which only serves a full release. Say "beta" in the text.
-Attach every file twice, with and without the version in its name:
-  Freebeam-[VERSION]-macOS-arm64.dmg    and  Freebeam-macOS-arm64.dmg
-  Freebeam-[VERSION]-macOS-x86_64.dmg   and  Freebeam-macOS-x86_64.dmg
-  Freebeam-[VERSION]-Windows-x64.zip    and  Freebeam-Windows-x64.zip
+Leave "Set as a pre-release" unticked for a normal release: the website is built from the
+newest full release. Say "beta" in the text.
+Attach the three files, each with the version in its name, and nothing else:
+  Freebeam-[VERSION]-macOS-arm64.dmg
+  Freebeam-[VERSION]-macOS-x86_64.dmg
+  Freebeam-[VERSION]-Windows-x64.zip
+After publishing, run site-src/build.py (it reads the new release and updates the site and the
+README links), then copy site/ and public-release/README.md to the public repos.
 -->
 
 ## Freebeam [VERSION]

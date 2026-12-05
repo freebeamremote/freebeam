@@ -24,10 +24,11 @@
   <img src="docs/screenshots/overview.png" width="860" alt="Freebeam: the overview page of a demo setup">
 </p>
 
-> **Public beta.** Connect, backup and sync are confirmed on a real Logitech Harmony Touch. Restore
-> from the app, IR learning and Full Reset have not run on hardware yet. Other remotes open in
-> the editor, but the app refuses to write to them until someone tests them. Make a backup
-> first. Bug reports go to the [issues](https://github.com/freebeamremote/freebeam/issues).
+> **Public beta.** Connect, backup, sync, restore and Full Reset are confirmed on a real Logitech
+> Harmony Touch. IR learning has not run on hardware yet, and the app holds favorite channels,
+> sequences, remote language and background pictures back from sync until they pass a hardware
+> test. Other remotes open in the editor, but the app refuses to write to them until someone
+> tests them. Make a backup first. Bug reports go to the [issues](https://github.com/freebeamremote/freebeam/issues).
 
 ## Why this exists
 
@@ -50,7 +51,8 @@ format. No server sits in between.
 
 **Edit everything the remote does**
 - Activities: start and power-off order, inputs, device roles, keys on a picture of the remote,
-  touch-screen buttons, sequences (macros), screen order, duplicate an activity
+  touch-screen buttons, sequences (macros; held back from sync until a hardware test), screen
+  order, duplicate an activity
 - Devices: power settings, inputs, delays, command repeats, channel numbers, device versions,
   learn commands from the original remote (IR learning, experimental)
 - Favorite channels with custom logos, remote language, background pictures, country and time
@@ -98,16 +100,14 @@ The [website](https://freebeamremote.github.io/#download) starts the download fo
 directly. All files and older versions are on the
 [Releases page](https://github.com/freebeamremote/freebeam/releases).
 
-| System | Newest version |
+| System | File |
 |---|---|
-| macOS 12 or newer, Apple Silicon (M1 and later) | [Freebeam-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/latest/download/Freebeam-macOS-arm64.dmg) |
-| macOS 12 or newer, Intel | [Freebeam-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/latest/download/Freebeam-macOS-x86_64.dmg) |
-| Windows 10 or 11, 64-bit | [Freebeam-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/latest/download/Freebeam-Windows-x64.zip) |
+| macOS 12 or newer, Apple Silicon (M1 and later) | [Freebeam-0.0.3-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.0.3/Freebeam-0.0.3-macOS-arm64.dmg) |
+| macOS 12 or newer, Intel | [Freebeam-0.0.3-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.0.3/Freebeam-0.0.3-macOS-x86_64.dmg) |
+| Windows 10 or 11, 64-bit | [Freebeam-0.0.3-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/download/v0.0.3/Freebeam-0.0.3-Windows-x64.zip) |
 
-Each release holds the same files twice: with the version in the name
-(`Freebeam-<version>-macOS-arm64.dmg`, …) and without it, for the links above. It lists the
-SHA-256 checksum of every file. Also needed: the USB cable of the
-remote.
+Every file name carries its version. Each release lists the SHA-256 checksum of every file.
+Also needed: the USB cable of the remote.
 
 ## Install
 
@@ -118,7 +118,8 @@ Freebeam is not signed by Apple or Microsoft. To open it the first time:
 The easiest way: open the `.dmg` and double-click **Install Freebeam.command**. It copies
 Freebeam into Applications, removes the quarantine flag from that copy and opens the app. It
 uses no network and touches nothing but `Freebeam.app`. "Read me first.txt" in the same window
-explains both ways.
+explains both ways. If macOS blocks **Install Freebeam.command** too, click **Open Anyway** in
+**System Settings → Privacy & Security**, or use the `xattr` line below.
 
 To install by hand:
 
@@ -135,12 +136,15 @@ xattr -dr com.apple.quarantine "/Applications/Freebeam.app"
 
 Or download and install in Terminal. A file that `curl` downloads carries no quarantine flag,
 so macOS opens the app without the warning. `$(uname -m)` picks the Apple Silicon or Intel
-build of the newest version:
+build. The website always shows this command for the newest version. Quit Freebeam first:
+the command replaces the installed copy.
 
 ```bash
+hdiutil detach -quiet /tmp/freebeam-dmg 2>/dev/null
 curl -fL -o /tmp/Freebeam.dmg \
-  "https://github.com/freebeamremote/freebeam/releases/latest/download/Freebeam-macOS-$(uname -m).dmg" &&
+  "https://github.com/freebeamremote/freebeam/releases/download/v0.0.3/Freebeam-0.0.3-macOS-$(uname -m).dmg" &&
 hdiutil attach -nobrowse -quiet -mountpoint /tmp/freebeam-dmg /tmp/Freebeam.dmg &&
+rm -rf /Applications/Freebeam.app &&
 ditto /tmp/freebeam-dmg/Freebeam.app /Applications/Freebeam.app &&
 hdiutil detach -quiet /tmp/freebeam-dmg &&
 open /Applications/Freebeam.app
@@ -155,7 +159,7 @@ open /Applications/Freebeam.app
 ## First steps
 
 1. Plug in the remote. The app connects by itself.
-2. Open **Backup & Restore** and click **Create backup**. It takes about a minute and keeps a way back.
+2. Open **Backups** in the sidebar and click **Create backup**. It takes about a minute and keeps a way back.
 3. Edit the setup. Changes wait in the pending list.
 4. Click **Sync**.
 

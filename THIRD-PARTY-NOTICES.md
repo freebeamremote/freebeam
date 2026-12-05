@@ -13,6 +13,7 @@ to them. This list covers the release builds for macOS and Windows.
 | OpenSSL | 3.x | Apache 2.0 | https://www.openssl.org |
 | hidapi (Python package and C library) | 0.15.0 | BSD 3-Clause (one of its three licenses) | https://github.com/trezor/cython-hidapi |
 | tzdata | 2026.6 | Apache 2.0 (zone data: public domain) | https://github.com/python/tzdata |
+| truststore | 0.10.5 | MIT | https://github.com/sethmlarson/truststore |
 | SQLite | bundled with Python | public domain | https://sqlite.org |
 | zlib, bzip2, xz (liblzma), expat, libffi, mpdecimal | bundled with Python | zlib, bzip2, 0BSD, MIT, MIT, BSD 2-Clause | https://www.python.org/download/ |
 | Nuitka runtime | 4.4.1 | Apache 2.0 | https://nuitka.net |

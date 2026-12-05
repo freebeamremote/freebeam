@@ -57,9 +57,10 @@ Contact: https://github.com/freebeamremote/freebeam/issues
    claim, and they unlock nothing.
 
 10. Privacy
-   The Software keeps its data on your computer and sends nothing to me. It contacts
-   Logitech's servers only when you sign in with your own Logitech account to fetch device
-   data.
+   The Software keeps its data on your computer and sends nothing to me. Once a day it asks
+   GitHub's public interface whether a newer version is out, sending only its own name and
+   version; you can switch this off in its settings. It contacts Logitech's servers only when
+   you sign in with your own Logitech account to fetch device data.
 
 11. Termination
    This license ends automatically if you breach it. You must then delete all copies of
