@@ -2,6 +2,50 @@
 
 All notable changes to Freebeam. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.0.4] - 2026-12-06
+
+The third public beta. Favorite channels, sequences and firmware updates now work on the
+Logitech Harmony Touch, and devices fetched from Logitech arrive complete.
+
+### Added
+- Favorite channels: Sync writes them to the remote. Like MyHarmony, they belong to the
+  Watch TV activity; "Create Watch TV activity…" sets one up if there is none. Own channel
+  logos go to the remote too, and "Load logos from Logitech" fetches the station logos of
+  favorites from a provider lineup.
+- Firmware: "Install firmware file…" on the Home page updates or reinstalls the remote's
+  firmware from a .hfw2 file. "Firmware folder…" shows where to put such a file.
+- Devices: "Replace…" swaps a device for another model or another version. Activities,
+  buttons, long and double presses, sequences and inputs move to the new device wherever it
+  has the same command or input.
+- Settings > Storage: "Open…" shows the device database by manufacturer or by search, and the
+  devices added last. For each device it says whether its inputs and IR timing are complete.
+- Settings: own background pictures show as thumbnails, with a preview of the chosen one.
+- Fetching from Logitech can be allowed for good, when signing in or when Freebeam asks. It
+  stays allowed until you sign out.
+
+### Changed
+- Sync writes everything you changed: favorites, logos, sequences, the remote's language and
+  region, and own pictures. Nothing is held back any more.
+- Sync is open for every USB remote, not only the Logitech Harmony Touch. The other models are
+  not tested on hardware yet, so make a backup first.
+- Full Reset restores the favorite channels too.
+
+### Fixed
+- A device fetched from Logitech came without its IR timing and inputs, so Sync refused it
+  and the remote could not control it. Freebeam now fetches both.
+- Favorite channels were lost from the saved configuration after every read and Sync.
+- Sync checks the remote's answers more strictly: the clock write, the final "Finished"
+  message and the full length of every file read.
+- The sequences list names the touch button instead of showing its number.
+- Fetching a device from Logitech shows each step with a progress bar, and Next stays locked
+  until it is done. Before, nothing showed, and every click on Next started the fetch again.
+- The "123" number pad button on the touch screen can be deleted, as on the remote itself.
+
+### Still waiting for a hardware test
+- Learning IR commands from the original remote
+- Logos from Logitech, remote language and background pictures
+- Sync for all remotes other than the Logitech Harmony Touch
+
 ## [0.0.3] - 2026-12-05
 
 A bug-fix release for the second public beta.

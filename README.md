@@ -51,12 +51,13 @@ format. No server sits in between.
 
 **Edit everything the remote does**
 - Activities: start and power-off order, inputs, device roles, keys on a picture of the remote,
-  touch-screen buttons, sequences (macros; held back from sync until a hardware test), screen
-  order, duplicate an activity
+  touch-screen buttons, sequences (macros), screen order, duplicate an activity
 - Devices: power settings, inputs, delays, command repeats, channel numbers, device versions,
-  learn commands from the original remote (IR learning, experimental)
+  replace a device and keep its setup, learn commands from the original remote (IR learning,
+  experimental)
 - Favorite channels with custom logos, remote language, background pictures, country and time
-  zone (some of these are held back from sync until they pass a hardware test, see below)
+  zone
+- Firmware updates from a firmware file
 - Set up a remote step by step: connect, add devices, create activities, sync
 
 **Sync and safety**
@@ -81,11 +82,12 @@ format. No server sits in between.
 | Remote | Status |
 |---|---|
 | **Logitech Harmony Touch** | **Full support, confirmed on hardware** |
-| Logitech Harmony 600, 650, 665, 700, 800, One, Elite, Elite Plus, Touch Plus, Ultimate, Ultimate One, Ultimate Home, Touch with Hub, Ultimate One with Hub | Open and edit; sync locked until someone tests it |
+| Logitech Harmony 600, 650, 665, 700, 800, One, Elite, Elite Plus, Touch Plus, Ultimate, Ultimate One, Ultimate Home, Touch with Hub, Ultimate One with Hub | Open, edit and sync; not tested on hardware yet |
 | Logitech Harmony Home Control, Smart Control | View only: these sync through their hub, not over USB |
 
-A hardware test unlocks sync for a locked model. Owners of one can open an
-[issue](https://github.com/freebeamremote/freebeam/issues) with the model name.
+Sync is open for these models, but nobody has tried it yet. Owners of one: make a backup first,
+then open an [issue](https://github.com/freebeamremote/freebeam/issues) with the model name and
+how it went.
 
 ## Screenshots
 
@@ -102,9 +104,9 @@ directly. All files and older versions are on the
 
 | System | File |
 |---|---|
-| macOS 12 or newer, Apple Silicon (M1 and later) | [Freebeam-0.0.3-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.0.3/Freebeam-0.0.3-macOS-arm64.dmg) |
-| macOS 12 or newer, Intel | [Freebeam-0.0.3-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.0.3/Freebeam-0.0.3-macOS-x86_64.dmg) |
-| Windows 10 or 11, 64-bit | [Freebeam-0.0.3-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/download/v0.0.3/Freebeam-0.0.3-Windows-x64.zip) |
+| macOS 12 or newer, Apple Silicon (M1 and later) | [Freebeam-0.0.4-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.0.4/Freebeam-0.0.4-macOS-arm64.dmg) |
+| macOS 12 or newer, Intel | [Freebeam-0.0.4-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.0.4/Freebeam-0.0.4-macOS-x86_64.dmg) |
+| Windows 10 or 11, 64-bit | [Freebeam-0.0.4-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/download/v0.0.4/Freebeam-0.0.4-Windows-x64.zip) |
 
 Every file name carries its version. Each release lists the SHA-256 checksum of every file.
 Also needed: the USB cable of the remote.
@@ -142,7 +144,7 @@ the command replaces the installed copy.
 ```bash
 hdiutil detach -quiet /tmp/freebeam-dmg 2>/dev/null
 curl -fL -o /tmp/Freebeam.dmg \
-  "https://github.com/freebeamremote/freebeam/releases/download/v0.0.3/Freebeam-0.0.3-macOS-$(uname -m).dmg" &&
+  "https://github.com/freebeamremote/freebeam/releases/download/v0.0.4/Freebeam-0.0.4-macOS-$(uname -m).dmg" &&
 hdiutil attach -nobrowse -quiet -mountpoint /tmp/freebeam-dmg /tmp/Freebeam.dmg &&
 rm -rf /Applications/Freebeam.app &&
 ditto /tmp/freebeam-dmg/Freebeam.app /Applications/Freebeam.app &&
@@ -192,7 +194,7 @@ The license is not decided yet. Until then, only the finished app is published.
 
 **Does a donation unlock anything?**
 No, everyone gets the same app. Donations on [Ko-fi](https://ko-fi.com/knutwurst) buy further
-Logitech Harmony models for testing, so more of them can sync.
+Logitech Harmony models for testing, so more of them are confirmed on hardware.
 
 **Linux?**
 Not yet.
