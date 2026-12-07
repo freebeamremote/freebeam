@@ -104,9 +104,9 @@ directly. All files and older versions are on the
 
 | System | File |
 |---|---|
-| macOS 12 or newer, Apple Silicon (M1 and later) | [Freebeam-0.0.4-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.0.4/Freebeam-0.0.4-macOS-arm64.dmg) |
-| macOS 12 or newer, Intel | [Freebeam-0.0.4-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.0.4/Freebeam-0.0.4-macOS-x86_64.dmg) |
-| Windows 10 or 11, 64-bit | [Freebeam-0.0.4-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/download/v0.0.4/Freebeam-0.0.4-Windows-x64.zip) |
+| macOS 12 or newer, Apple Silicon (M1 and later) | [Freebeam-0.0.5-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.0.5/Freebeam-0.0.5-macOS-arm64.dmg) |
+| macOS 12 or newer, Intel | [Freebeam-0.0.5-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.0.5/Freebeam-0.0.5-macOS-x86_64.dmg) |
+| Windows 10 or 11, 64-bit | [Freebeam-0.0.5-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/download/v0.0.5/Freebeam-0.0.5-Windows-x64.zip) |
 
 Every file name carries its version. Each release lists the SHA-256 checksum of every file.
 Also needed: the USB cable of the remote.
@@ -144,7 +144,7 @@ the command replaces the installed copy.
 ```bash
 hdiutil detach -quiet /tmp/freebeam-dmg 2>/dev/null
 curl -fL -o /tmp/Freebeam.dmg \
-  "https://github.com/freebeamremote/freebeam/releases/download/v0.0.4/Freebeam-0.0.4-macOS-$(uname -m).dmg" &&
+  "https://github.com/freebeamremote/freebeam/releases/download/v0.0.5/Freebeam-0.0.5-macOS-$(uname -m).dmg" &&
 hdiutil attach -nobrowse -quiet -mountpoint /tmp/freebeam-dmg /tmp/Freebeam.dmg &&
 rm -rf /Applications/Freebeam.app &&
 ditto /tmp/freebeam-dmg/Freebeam.app /Applications/Freebeam.app &&

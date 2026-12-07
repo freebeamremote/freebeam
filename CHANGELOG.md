@@ -2,6 +2,24 @@
 
 All notable changes to Freebeam. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.0.5] - 2026-12-07
+
+Simpler to use, and favorite channels come straight from your TV provider.
+
+### Added
+- Favorites: "Add channel" can look up your TV provider, as MyHarmony did: country,
+  postal code, provider. Pick any number of its channels; each arrives with its number,
+  name and logo. No sign-in needed; only the country and postal code are sent to Logitech.
+- Favorites: select several channels at once, right-click for every command, and remove
+  with the Delete key.
+
+### Changed
+- Without Expert mode the app shows less: resetting the remote, storage, the model preview,
+  Wi-Fi and rarely needed menu entries move to Expert mode. Device settings ask which
+  settings you want to change and show only that part.
+- Buttons no longer end in "…"; menus keep it.
+- Website: the remote is "programmed", not "set up".
+
 ## [0.0.4] - 2026-12-06
 
 The third public beta. Favorite channels, sequences and firmware updates now work on the

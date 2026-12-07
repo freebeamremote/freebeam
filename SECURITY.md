@@ -19,9 +19,12 @@ attacker could do with it.
   device data. The app keeps the sign-in token encrypted in its data folder on the computer.
   Reading a device's IR timing and inputs needs a few extra requests to the MyHarmony account;
   anything the app adds there is removed right away.
-- One exception without a sign-in: "Load logos from Logitech" on the Favorites page loads the
-  favorite channels' logos from Logitech's image server, only on that click. Each request names
-  one channel id of the provider's lineup.
+- Two exceptions without a sign-in, both only when the user asks:
+  - "Load logos from Logitech" on the Favorites page loads the favorite channels' logos from
+    Logitech's image server. Each request names one channel id of the provider's lineup.
+  - Choosing a TV provider when adding a channel asks Logitech's channel service for the
+    providers at the country and postal code the user types, then for the chosen provider's
+    channels. Adding those channels loads their logos as above.
 - The Donate button opens Ko-fi in the browser.
 
 ## Check a download
