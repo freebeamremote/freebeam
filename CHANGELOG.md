@@ -2,6 +2,46 @@
 
 All notable changes to Freebeam. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.0.6] - 2026-12-09
+
+A first sync for the Harmony One, new background pictures for the remote's screen, and IR
+codes from Flipper Zero files.
+
+### Added
+- Harmony One: Freebeam connects to it over USB, saves its configuration as a backup on
+  first contact, builds a new configuration on your computer with a bundled compiler and
+  writes it over USB. This sync has not run on a real Harmony One yet. The One's keys
+  follow each activity's devices and roles; single key changes are not written to it yet.
+- Every Logitech Harmony remote is recognised on USB. The Harmony 800, 200, 300 and 350
+  are named and drawn but cannot sync yet; the 600-700 is recognised but not supported
+  yet.
+- Settings: "Freebeam pictures" offers 20 background pictures made for Freebeam. They are
+  dark enough for the remote's white text and work on every model with a background
+  picture: Harmony Touch, Touch Plus, Ultimate, Ultimate One, Ultimate Home, Elite and
+  950. A picture you already added is selected again, not added twice.
+- Home: click the screen of the drawn remote to choose a background picture.
+- Devices: "Import from IR File" adds commands from a Flipper Zero, IRDB or Bruce `.ir`
+  file, for devices the Logitech catalog does not have or commands their code set lacks.
+  It reads NEC, NECext, NEC42, Samsung32, RC5, RC5X, RC6, Sony SIRC 12/15/20, Kaseikyo,
+  RCA, Pioneer and raw signals. You can rename each command before it is added, and the
+  whole import is one change you can undo. The button is on the Commands tab and, for a
+  device without codes, in "Commands to Teach".
+
+### Changed
+- Background pictures are dithered for the remote's 16-bit screen, so colour gradients no
+  longer show steps. Pictures added before this version keep their steps; add them again.
+- The Harmony Elite and 950 carry Logitech's own names. Freebeam called them "Elite Plus"
+  and "Elite".
+- The mouse wheel and two-finger swipe scroll the page. They no longer change a list box,
+  number field or slider that happens to be under the pointer.
+- Keys tab: the drawing and the key settings sit side by side and fit a small window.
+  Short press, long press and both share one row, or two in a narrow window.
+- Narrow windows: long names in the device and activity lists no longer run into the next
+  row, and the Activities and Devices pages fit a window 960 pixels wide without scrolling
+  sideways.
+- The download is 17 to 20 MB larger: it carries the V8 engine the Harmony One's compiler
+  runs on.
+
 ## [0.0.5] - 2026-12-07
 
 Simpler to use, and favorite channels come straight from your TV provider.

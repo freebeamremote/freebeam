@@ -18,6 +18,11 @@ to them. This list covers the release builds for macOS and Windows.
 | zlib, bzip2, xz (liblzma), expat, libffi, mpdecimal | bundled with Python | zlib, bzip2, 0BSD, MIT, MIT, BSD 2-Clause | https://www.python.org/download/ |
 | Nuitka runtime | 4.4.1 | Apache 2.0 | https://nuitka.net |
 | Noto Sans (letter shapes in the app's artwork) | | SIL Open Font License 1.1 | https://notofonts.github.io |
+| harmony-explorations (Harmony One USB protocol, ported parts; the config compiler, bundled) | 2026, commit 9c6a54b | MIT | https://github.com/dannybloe/harmony-explorations |
+| mini-racer (embedded V8 JavaScript engine) | 0.14.1 | ISC; V8: BSD 3-Clause; ICU data: Unicode License v3 | https://github.com/bpcreech/PyMiniRacer |
+| opentype.js (in the config compiler) | 2.0.0 | MIT | https://github.com/opentypejs/opentype.js |
+| Material Design Icons font (in the config compiler) | 7.4.47 | Apache 2.0 (Pictogrammers Free License) | https://github.com/Templarian/MaterialDesign-Webfont |
+| Oxanium (letters on the Harmony One's screens) | | SIL Open Font License 1.1 | https://github.com/sevmeyer/oxanium |
 
 ## Qt and PySide6 (LGPL v3)
 
@@ -34,3 +39,34 @@ The app carries the full license texts in its `licenses` folder: on macOS in
 
 Logitech, Logi and Harmony are trademarks or registered trademarks of Logitech Europe S.A.
 and/or its affiliates. Freebeam contains no Logitech software, firmware or images.
+
+## harmony-explorations (MIT)
+
+Freebeam's Harmony One transport (`core/hid_one.py`) is ported from parts of
+harmony-explorations by Danny Bloemendaal, and the configuration compiler for the Harmony
+One, 300/350 and 600-700 (`data/compiler/freebeam-config.js`) is its codec, bundled
+unchanged from commit 9c6a54b.
+
+```text
+MIT License
+
+Copyright (c) 2026 Danny Bloemendaal
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
