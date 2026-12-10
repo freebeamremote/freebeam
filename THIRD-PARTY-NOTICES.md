@@ -23,6 +23,7 @@ to them. This list covers the release builds for macOS and Windows.
 | opentype.js (in the config compiler) | 2.0.0 | MIT | https://github.com/opentypejs/opentype.js |
 | Material Design Icons font (in the config compiler) | 7.4.47 | Apache 2.0 (Pictogrammers Free License) | https://github.com/Templarian/MaterialDesign-Webfont |
 | Oxanium (letters on the Harmony One's screens) | | SIL Open Font License 1.1 | https://github.com/sevmeyer/oxanium |
+| Droid Sans (letters on the Harmony One's screens, picture set "standard") | 1.00 | Apache 2.0 | https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/data/fonts/ |
 
 ## Qt and PySide6 (LGPL v3)
 

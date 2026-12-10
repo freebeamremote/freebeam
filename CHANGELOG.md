@@ -2,6 +2,50 @@
 
 All notable changes to Freebeam. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.0.7] - 2026-12-10
+
+The Harmony One, tried on a real remote: its screens in Logitech's look, power that waits
+for switched sockets, and a Help key that sends again what is safe to repeat.
+
+### Added
+- Harmony One: Remote > Copy Setup from Another Remote takes the devices and activities of a
+  remote saved on this computer, for example a Harmony Touch. Restoring a Touch backup while
+  a One is connected does the same.
+- Harmony One: a backup of the One can be written back to it.
+- Harmony One: an activity's screen shows the Touch activity's on-screen buttons, six to a
+  page. Number buttons and commands on the One's own keys are left out.
+- Harmony One: Help during an activity sends the power-on of every device that is not
+  switched by a toggle and every input chosen by one command again.
+- Harmony One: devices switched by a socket (device type 24) wait for it. The sockets
+  switch on first; the other devices follow after the sockets' delay between devices. On
+  power off the sockets switch last, 3 seconds after the others.
+
+### Changed
+- Harmony One screens use Logitech's pictures: status bar, battery, settings buttons,
+  device boxes and device pictures, from a picture set that can be swapped. Text is set in
+  Droid Sans; activity rows keep white icons.
+- Harmony One: device and activity names keep their umlauts.
+- Harmony One: a name that does not fit a row of the activity menu cannot be typed while a
+  One is the remote, and an older one is cut to the row when built.
+- Harmony One sync writes every block and reads them back once at the end, as Logitech's
+  software did: about 1.5 minutes instead of 4. A block that does not read back is written
+  again. One progress bar runs from building to the end.
+- The setup guide names the connected remote instead of always the Harmony Touch.
+
+### Fixed
+- Harmony One: every One was keyed "EEEEEEEE-…", a field that is the same on all of them.
+  Freebeam now uses the One's own ID and moves saved data on the first connection.
+- Harmony One: what a Sync wrote stayed pending and was not saved for the remote.
+- Harmony One: a device with a slash in its model name, a toggle device with empty power
+  lists or an input chosen through a menu stopped the build.
+- Harmony One: reading back after a Sync lost data now and then ("flash chunk out of
+  sequence") and wrote blocks again. Freebeam now reads in pieces small enough that macOS
+  keeps every report.
+
+### Known issue
+- Harmony One: right after the batteries go in or a Sync, the screen shows coloured stripes for
+  2 to 3 seconds before the usual screen.
+
 ## [0.0.6] - 2026-12-09
 
 A first sync for the Harmony One, new background pictures for the remote's screen, and IR
