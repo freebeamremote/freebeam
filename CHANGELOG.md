@@ -2,6 +2,39 @@
 
 All notable changes to Freebeam. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.0.8] - 2026-12-12
+
+The Harmony One gets Logitech's own letters, German screens and a Help key that asks what
+is still wrong.
+
+### Added
+- Harmony One: the screens are in German when the remote's language is German (Settings >
+  Language and region > Remote language), otherwise in English.
+- Harmony One: Help in an activity first sends again what is safe to repeat (discrete power,
+  inputs, no toggles), then asks "Was the problem fixed?". On No it asks for each device
+  whether it is on and on the right input, and sends that one command again.
+- Harmony One: devices whose input is chosen in a menu (Source, Down as often as needed,
+  OK) switch their input in activities.
+- Harmony One: the clock shows 24 hours, except on a remote set to the United States.
+- A window with the sync's log opens when a sync fails or leaves out something the remote
+  cannot do.
+
+### Changed
+- Harmony One: text is drawn from Logitech's bitmap letters (Arial), pixel for pixel, no
+  longer from a scaled outline font. A One build is about 5 seconds faster.
+- Harmony One: a pause at the end of a device's power toggle becomes the wait after the
+  device instead of being left out.
+- The Sync button is 200 px wide in every language and only narrows in a small window.
+- Every dropdown in Settings has the same width.
+- Device settings keep the section chosen in "What settings do you want to change?" after a
+  change and when another device is picked.
+
+### Fixed
+- Harmony Touch: own background pictures and favourite logos were sent in full on every sync.
+  An unchanged picture is now answered as unchanged.
+- Harmony One: a power-off question whose device name wraps onto two lines stopped the
+  build of German screens.
+
 ## [0.0.7] - 2026-12-10
 
 The Harmony One, tried on a real remote: its screens in Logitech's look, power that waits
