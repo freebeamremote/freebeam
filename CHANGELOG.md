@@ -2,6 +2,21 @@
 
 All notable changes to Freebeam. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.0.9] - 2026-12-12
+
+The Harmony One in twelve languages, settings that survive a Sync, and a working Backup button.
+
+### Added
+- Harmony One: the screens come in every language of the app except Russian: Danish,
+  Dutch, Finnish, French, Italian, Norwegian, Polish, Portuguese, Spanish and Swedish, as
+  well as English and German. The remote's language decides (Settings > Language and region).
+- Harmony One: a Sync keeps Screen Sounds and Screen Sensitivity as they are set on the
+  remote. Freebeam reads both from the running remote before it builds.
+
+### Fixed
+- Harmony One: the Backup button failed ("'OneSession' object has no attribute
+  'read_file'"). It now reads the One's configuration.
+
 ## [0.0.8] - 2026-12-12
 
 The Harmony One gets Logitech's own letters, German screens and a Help key that asks what
