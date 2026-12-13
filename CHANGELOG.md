@@ -2,6 +2,76 @@
 
 All notable changes to Freebeam. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.0.10] - 2026-12-13
+
+### Added
+- Harmony One: Backups > Load into Freebeam makes a backup the setup in Freebeam without
+  touching the remote; the next Sync builds it with today's pictures and letters.
+- Backups take a note: double-click the Note column to write what a backup is for. It is
+  kept beside the backup.
+- Harmony One: Freebeam takes over a One that was set up elsewhere. When an unknown One is
+  connected, or when you press Read, Freebeam backs it up and reads its devices, commands,
+  inputs and activities into a setup you can edit and sync. Each device's and activity's
+  hard keys come along as the remote binds them, and a device that waits for its built-in
+  app after switching on keeps that wait. Activities keep their kind (TV, film, game,
+  music), read off the picture each one shows. Favourite channels are not read yet.
+
+- Harmony One: a second screen look, "Freebeam": dark blue screens, activities with a blue
+  glow, devices with orange rims, white titles. Choose it under Settings > Remote settings;
+  "Logitech classic" stays the default.
+- Harmony One: a pause inside a device's power sequence (for example Power on, 2 s, HDMI 1)
+  and an activity's wait for a device to switch on before the next one starts ("Start & end"
+  tab). Both work as on the Harmony Touch and are read back from the remote.
+
+### Changed
+- Harmony One: on the charging base the screen shows Logitech's three photographs again, as
+  the original configuration does (about 30 s more per Sync).
+- Harmony One: a Sync binds the hard keys as the setup's key maps say, for each device and
+  activity, instead of by the commands' names and the activities' roles alone. A key the
+  maps leave empty still gets the usual command.
+- Harmony One: the Keys tab of devices and activities is back, with the One's own keys
+  (number pad, skip, the arrows beside the D-pad included). Unassign empties a key, so it
+  sends nothing even where the usual command would apply; a key not set shows "Default".
+- Harmony One: reading a setup takes each device's delay between devices and its delay
+  between keys as MyHarmony set them, and a Sync switches devices on and off with the same
+  pause before and wait after each command as Logitech's own build, and switches inputs
+  with the same pause before each command too.
+- Harmony One: favourite channels. Reading a setup keeps an activity's favourite channels
+  with their names, and a Sync builds them as MyHarmony does: "Favorites" on the activity's
+  screen opens a page of the channels, and a touch sends the channel's digits and OK.
+  A channel whose logo MyHarmony did not keep shows its number.
+- Harmony One: reading a setup MyHarmony built keeps the commands on each activity's screen;
+  they were all left out. A colour button Freebeam drew as a circle reads back as its colour.
+- Harmony One: an activity's screen shows commands that sit on one of its device's hard keys,
+  such as SkipForward or a game pad's Circle, under the label MyHarmony gave it; they were left
+  off.
+- Harmony One: reading a setup an older Freebeam built keeps its activities' kinds: the white
+  icons those builds drew are recognised, and an activity whose picture says nothing takes its
+  kind from its name (Fernsehen, Film, Konsole, Musik and their words in every app language)
+  instead of becoming a custom activity.
+- Harmony One: a Smart TV activity is read and built as a Smart TV activity, with its own
+  picture, rather than as a custom one.
+- Harmony One: reading a setup MyHarmony built spells q, ö, ü and German quotation marks right;
+  "Square" came in as "S?uare" and "Musik hören" as "Musik h\ren".
+- The Sync button shows the progress while a Harmony One's setup is read.
+- While a remote is read or written, every page can still be looked at, but buttons, fields
+  and the Edit and Remote menus wait.
+
+- Harmony One: new setups use the delays MyHarmony gives the One. Copying a Touch setup
+  carries its delays over as the Touch runs them: a pause at the end of a power toggle (a
+  switched socket, say) holds the next devices, and such a socket goes off last, after
+  that pause.
+- Copying a setup to a One shortens activity names that do not fit its screen and says
+  which ones.
+- Device settings: shorter texts, and the delays grouped and explained as in MyHarmony.
+- Settings: with a Harmony One, the Touch's remote settings are hidden; a note says which
+  settings the One keeps on the remote itself.
+
+### Fixed
+- Harmony One: a Sync could stop with "checksum does not match" before writing, depending on
+  the length of the build. The checksum now counts whole words only, as the remote does.
+- Home: the pending changes tile says "Keine" in German.
+
 ## [0.0.9] - 2026-12-12
 
 The Harmony One in twelve languages, settings that survive a Sync, and a working Backup button.
