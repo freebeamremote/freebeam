@@ -2,6 +2,67 @@
 
 All notable changes to Freebeam. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.1.0] - unreleased
+
+### Added
+- Harmony One: its screens on a background picture. Under "On a background picture" the look
+  overview offers each of the 20 background pictures; activities and devices show as glowing
+  icons without boxes, and the picture runs behind every page, status strip included. "Your own
+  picture" adds a picture of your own, as on the Touch. A slider sets how bright the picture
+  shows. Freebeam puts the picture into the build at Sync.
+- The ways to the looks: a click on the remote's display on Home opens the Harmony One's looks
+  (the background pictures on the Touch family), in Settings a click on the look's preview
+  does, and the icon pickers have a button for them.
+- Harmony One: the icon picker works like the Touch's: an icon pack on top, its icons below,
+  and the pack goes to every activity on OK.
+- Harmony Touch: with the Logitech classic look, Freebeam draws the remote's built-in
+  activity icons in the remote's thin line style; Freebeam's looks keep the rendered style.
+- An activity's group (Watch TV, Play a Game, ...) can be changed on its Overview, apart
+  from its icon, for every remote.
+- Harmony One: four screen looks: Logitech classic, Freebeam Flat, Freebeam Glossy and
+  Freebeam Neon. Before the first Sync a dialog shows them with previews; the look can be
+  changed any time in Settings and where activity symbols are picked. A new look counts as a
+  pending change until it is synced.
+- Harmony One: eight more looks: VFD, Amber LCD, Teletext, Colour tiles, Arcade, Blueprint,
+  Circuit board and Hi-Fi aluminium. The look choice groups them.
+- Harmony One: looks of your own. "Make my own copy" copies a look into the data folder,
+  where its pictures can be edited; Freebeam checks a look before it uses it and falls back
+  to Logitech classic if it does not fit.
+- Harmony One: seven colourful, glossy looks: Modern Classic, Aqua, Candy, Sunset, Jelly,
+  Chrome and Pearl. The group with Logitech's own pictures is now called "Original".
+- Harmony One: the look overview shows all looks side by side with a large preview of both
+  screens.
+- Harmony Touch: an activity icon pack for every One look (19 packs, 20 icons each), plus
+  Glossy tiles. The icon picker offers the remote's
+  own icons or a pack, and a pack can give every other activity the matching icon for its
+  type. The Touch fetches pack icons during Sync.
+- Harmony One: in the Freebeam looks, names start a little further left and a long activity
+  name wraps to two lines instead of being shortened; nothing touches the boxes' rims.
+
+### Changed
+- Harmony One: listed as fully supported on the About page and the website; its Sync runs on
+  a real remote.
+- The icon pickers open larger, so a whole pack fits without resizing the window.
+- Harmony One: the waits for other devices after a device switches on are built into each
+  activity's start, as Logitech builds them, and only run when that device was off.
+- Backups: one click on a backup's name edits it. A double-click no longer restores a
+  backup; Restore does.
+- The Sync button's progress follows a Harmony One's blocks as they are written and read
+  back, instead of crawling at 95 %, and fills to 100 % before it says Synced.
+- Harmony One: an activity keeps the kind it was stored with, as MyHarmony does; Freebeam no
+  longer guesses it from the name. Click an activity's picture to pick its kind (TV, film,
+  game, music, Smart TV or other).
+
+### Fixed
+- Harmony Touch: when the remote stopped in the middle of a request during Sync, Freebeam
+  counted the Sync as done although the remote hung, and the next Sync failed. It now reports
+  the Sync as failed and keeps the changes for the next one.
+- Icon picker: switching to another icon pack selects the same icon there, or the one for the
+  activity's kind, so OK and "every other activity" include the activity being edited.
+- Website: the page no longer runs wider than a narrow phone's screen.
+- Harmony One: copying or importing a setup sends each power and input step as the original
+  did. Some steps lost the held part of their code, and others gained one.
+
 ## [0.0.10] - 2026-12-13
 
 ### Added
