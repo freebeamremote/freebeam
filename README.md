@@ -7,7 +7,7 @@
 
 <p align="center">
   <b>Offline sync for Logitech Harmony® remotes</b><br>
-  Native desktop software for the Logitech Harmony Touch. No Logitech account needed to sync,
+  Native desktop software for Logitech Harmony remotes. No Logitech account needed to sync,
   a full sync in about 20 seconds.<br>
   macOS (Apple Silicon and Intel) and Windows 10/11.
 </p>
@@ -24,11 +24,8 @@
   <img src="docs/screenshots/overview.png" width="860" alt="Freebeam: the overview page of a demo setup">
 </p>
 
-> **Public beta.** Connect, backup, sync, restore and Full Reset are confirmed on a real Logitech
-> Harmony Touch. IR learning has not run on hardware yet, and the app holds favorite channels,
-> sequences, remote language and background pictures back from sync until they pass a hardware
-> test. Other remotes open in the editor, but the app refuses to write to them until someone
-> tests them. Make a backup first. Bug reports go to the [issues](https://github.com/freebeamremote/freebeam/issues).
+> **Public beta.** Make a backup before the first sync. Bug reports go to the
+> [issues](https://github.com/freebeamremote/freebeam/issues).
 
 ## Why this exists
 
@@ -81,13 +78,16 @@ format. No server sits in between.
 
 | Remote | Status |
 |---|---|
-| **Logitech Harmony Touch** | **Full support, confirmed on hardware** |
-| Logitech Harmony 600, 650, 665, 700, 800, One, Elite, Elite Plus, Touch Plus, Ultimate, Ultimate One, Ultimate Home, Touch with Hub, Ultimate One with Hub | Open, edit and sync; not tested on hardware yet |
+| Logitech Harmony Touch, Touch Plus, Ultimate, Ultimate One, Ultimate Home, Elite, 950 | Supported: backup, restore and sync |
+| Logitech Harmony One, One+ | Supported: backup, restore and sync |
+| Logitech Harmony 600, 650, 665, 700 | Supported: backup, restore and sync |
+| Logitech Harmony 510, 515, 520, 522, 525, 550, 552, 555 | Supported: backup, restore and sync |
+| Logitech Harmony 300, 350 | Supported: backup, restore and sync |
+| Logitech Harmony 200 | Recognized only, no sync yet |
 | Logitech Harmony Home Control, Smart Control | View only: these sync through their hub, not over USB |
 
-Sync is open for these models, but nobody has tried it yet. Owners of one: make a backup first,
-then open an [issue](https://github.com/freebeamremote/freebeam/issues) with the model name and
-how it went.
+Something wrong on your remote? Open an
+[issue](https://github.com/freebeamremote/freebeam/issues) with the model name, and I fix it.
 
 ## Screenshots
 
@@ -104,9 +104,9 @@ directly. All files and older versions are on the
 
 | System | File |
 |---|---|
-| macOS 12 or newer, Apple Silicon (M1 and later) | [Freebeam-0.1.0-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.1.0/Freebeam-0.1.0-macOS-arm64.dmg) |
-| macOS 12 or newer, Intel | [Freebeam-0.1.0-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.1.0/Freebeam-0.1.0-macOS-x86_64.dmg) |
-| Windows 10 or 11, 64-bit | [Freebeam-0.1.0-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/download/v0.1.0/Freebeam-0.1.0-Windows-x64.zip) |
+| macOS 12 or newer, Apple Silicon (M1 and later) | [Freebeam-0.2.0-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-macOS-arm64.dmg) |
+| macOS 12 or newer, Intel | [Freebeam-0.2.0-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-macOS-x86_64.dmg) |
+| Windows 10 or 11, 64-bit | [Freebeam-0.2.0-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-Windows-x64.zip) |
 
 Every file name carries its version. Each release lists the SHA-256 checksum of every file.
 Also needed: the USB cable of the remote.
@@ -144,7 +144,7 @@ the command replaces the installed copy.
 ```bash
 hdiutil detach -quiet /tmp/freebeam-dmg 2>/dev/null
 curl -fL -o /tmp/Freebeam.dmg \
-  "https://github.com/freebeamremote/freebeam/releases/download/v0.1.0/Freebeam-0.1.0-macOS-$(uname -m).dmg" &&
+  "https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-macOS-$(uname -m).dmg" &&
 hdiutil attach -nobrowse -quiet -mountpoint /tmp/freebeam-dmg /tmp/Freebeam.dmg &&
 rm -rf /Applications/Freebeam.app &&
 ditto /tmp/freebeam-dmg/Freebeam.app /Applications/Freebeam.app &&
@@ -178,7 +178,7 @@ No. Logitech still runs them. Freebeam does not need them for editing and syncin
 
 **Can this break a remote?**
 Backup and sync run on a Logitech Harmony Touch every day. The app checks every configuration
-before it writes and refuses to write to models nobody has tested. Software can still have bugs,
+before it writes and reads it back afterwards. Software can still have bugs,
 so make a backup before the first sync. Use at your own risk.
 
 **Can the remote go back to Logitech's software?**

@@ -18,7 +18,7 @@ to them. This list covers the release builds for macOS and Windows.
 | zlib, bzip2, xz (liblzma), expat, libffi, mpdecimal | bundled with Python | zlib, bzip2, 0BSD, MIT, MIT, BSD 2-Clause | https://www.python.org/download/ |
 | Nuitka runtime | 4.4.1 | Apache 2.0 | https://nuitka.net |
 | Noto Sans (letter shapes in the app's artwork) | | SIL Open Font License 1.1 | https://notofonts.github.io |
-| harmony-explorations (Harmony One USB protocol, ported parts; the config compiler, bundled) | 2026, commit 9c6a54b | MIT | https://github.com/dannybloe/harmony-explorations |
+| harmony-explorations (Harmony One and 300/350 USB protocols, ported parts; the config compiler, bundled) | 2026, commit 9c6a54b | MIT | https://github.com/dannybloe/harmony-explorations |
 | mini-racer (embedded V8 JavaScript engine) | 0.14.1 | ISC; V8: BSD 3-Clause; ICU data: Unicode License v3 | https://github.com/bpcreech/PyMiniRacer |
 | opentype.js (in the config compiler) | 2.0.0 | MIT | https://github.com/opentypejs/opentype.js |
 | Material Design Icons font (in the config compiler) | 7.4.47 | Apache 2.0 (Pictogrammers Free License) | https://github.com/Templarian/MaterialDesign-Webfont |
@@ -34,6 +34,10 @@ libraries: in the macOS app they sit in `Freebeam.app/Contents/MacOS/` (the `Qt*
 `Freebeam.exe`. You may replace them with your own build of the same version. Ask in the
 [issues](https://github.com/freebeamremote/freebeam/issues) if you need help with that.
 
+Version 6.9.3 sources are available in the [Qt source archive](https://download.qt.io/archive/qt/6.9/6.9.3/submodules/)
+and the [PySide6 and Shiboken source archive](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.9.3-src/).
+The LGPL permits reverse engineering to debug modifications to the LGPL components.
+
 The app carries the full license texts in its `licenses` folder: on macOS in
 `Freebeam.app/Contents/Resources/licenses/`, on Windows in `Freebeam\licenses\` next to
 `Freebeam.exe`.
@@ -43,9 +47,9 @@ and/or its affiliates. Freebeam contains no Logitech software, firmware or image
 
 ## harmony-explorations (MIT)
 
-Freebeam's Harmony One transport (`core/hid_one.py`) is ported from parts of
-harmony-explorations by Danny Bloemendaal, and the configuration compiler for the Harmony
-One, 300/350 and 600-700 (`data/compiler/freebeam-config.js`) is its codec, bundled
+Freebeam's Harmony One transport (`core/hid_one.py`) and its Harmony 300/350 transport
+(`core/file_remote.py`) are ported from parts of harmony-explorations by Danny Bloemendaal, and the configuration
+compiler for the Harmony One, 300/350 and 600-700 (`data/compiler/freebeam-config.js`) is its codec, bundled
 unchanged from commit 9c6a54b.
 
 ```text

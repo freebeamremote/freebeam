@@ -2,7 +2,173 @@
 
 All notable changes to Freebeam. Versions follow [semantic versioning](https://semver.org/).
 
-## [0.1.0] - unreleased
+## [0.2.0] - 2026-12-23
+
+### Added
+- Harmony 600, 650, 665 and 700: backup, restore and Sync. The remote's own screen texts come in
+  12 of Freebeam's 13 languages; Russian stays English.
+- Harmony 510, 515, 520, 522, 525, 550, 552 and 555: backup, restore and Sync, with an editor for
+  the device pages on the screen, and learning of IR commands.
+- Setups and backups move between all remotes Freebeam syncs. Load a Touch backup into a 555, or a
+  One's into a 650: devices, activities, keys, sequences and delays come along. Gestures and long
+  presses the new remote lacks turn into screen buttons, and Freebeam lists what it had to drop.
+- Demo mode: the switch at the top right adds pretend remotes of each supported model. You can edit
+  and sync them; Freebeam sends nothing over USB.
+- The start page offers the remotes you used before while none is connected.
+- A remote whose configuration broke during an interrupted write can be repaired. Freebeam keeps
+  what it can read, asks, and writes a complete configuration.
+- The page for teaching commands links to a public collection of IR files.
+- Harmony One: the brightness slider for background pictures goes up to 250 per cent.
+- A Harmony 5xx can light up when you pick it up. You choose in Settings how long it must lie
+  unused before that, from the moment its light goes out up to two hours. A button beside it sets
+  the two hours again.
+
+### Changed
+- Freebeam no longer refuses to write to a Harmony 600, 650, 665 or 700 with unknown firmware. It
+  asks once per connection.
+- Harmony 300 and 350: the wait after a device switches on is part of the activity. These remotes
+  keep no pause between two devices; Freebeam names the pauses it leaves out.
+- Harmony One and 5xx: the first device of an activity reacts as soon as you press the key. A
+  device waits only when another device got a command before it, as on the Touch.
+- Harmony One: a device you set to stay on gets no power command. The One switched it on and off.
+- The remote's screens take the language you set in Freebeam. You can pick another one for a remote
+  under Settings.
+- Freebeam moves a function the remote has no key for, or a long press, without a message. The
+  report after a Sync names what is missing on the remote, and names it once.
+- Freebeam repeats a USB transfer the computer refused, and says when the cable is the problem.
+- The light of a Harmony 5xx stays on for 2 to 120 seconds, as you set it. The slider ended at 30
+  seconds before. A button beside it sets the default again.
+
+### Fixed
+- The button for a device's screen buttons on a Harmony 5xx opens its editor. It stopped with an
+  error before. The editor speaks your language, and saving keeps the number pad and the icons.
+- Windows: Sync works for the Harmony One. Freebeam could not read its own letter tables there and
+  stopped with an error.
+- Freebeam reads the inputs of devices that switch through an on-screen menu from more remotes. It
+  left them out when the remote also stored a step for staying on the same input.
+- A Harmony 5xx lists its activities and devices in the order the remote had before the read.
+- A move from a Harmony One to a 5xx keeps the waits around a switched socket. The socket goes
+  on first and off last.
+- A Harmony 5xx keeps the pause between the key presses that pick an input in a TV's menu, and "No"
+  in Help moves on by one input.
+- A move between Touch, One and 5xx keeps the wait after a switched socket in each direction.
+- Half seconds in an imported sequence round up instead of down.
+- The One, the 5xx and the 6xx dial a favourite channel the way you set it for the device, with
+  leading zeros and extra presses. The One and the 6xx sent the digits and Select.
+- Favourite channels on the Harmony 300 and 350 come back when Freebeam reads the remote. With
+  channels of two devices, the remote keeps those of one and Freebeam names the others.
+- A Harmony One and a 6xx leave devices alone that you set to stay on or to switch by hand. Freebeam
+  switched them with the activity.
+- The start wait for a TV's apps works with inputs picked from a menu or by stepping, on the One,
+  the 5xx and the 6xx.
+- Sync for the One, the 6xx, the 300 and the 350 no longer stops when a device mixes protocols that
+  ask for different command repeats, or has its repeats set to 0.
+- A setup read from a 5xx, a 300 or a 350 keeps the kind of its activities, such as watching a film
+  or playing a game. Freebeam takes it from the name.
+- Freebeam names the commands it reads from a remote after the button on the screen, and keeps
+  umlauts and other letters in them.
+- A 5xx read into Freebeam no longer adds a device to an activity that does not use it.
+- Favourite channels you enter on the Favorites page reach the One, the 5xx, the 6xx, the 300 and
+  the 350. Sync sent the channels Freebeam had read from the remote, or none.
+- The One and the 6xx switch devices off in the order you set, and Freebeam reads that order back
+  from the One, the 5xx and the 6xx. These remotes keep one order for all activities; Freebeam names
+  an activity that asks for another.
+- Sync for the One and the 6xx no longer stops after you change a device from an input menu to one
+  command per input, or set a delay that is not a multiple of 0.1 seconds.
+- The One and the 6xx know the input a device switches on with, and leave out inputs you marked as
+  unused. The 5xx leaves out unused inputs too.
+- Command repeats set to 0 send a command once. The One, the 5xx, the 6xx, the 300 and the 350 sent
+  it three times.
+- The settings page no longer offers a time zone or a language to remotes that ignore them.
+- Harmony One: a key on the remote sends its own command again. With your own power-on steps for a
+  device, a key such as Exit sent the whole switching-on sequence if one of the steps used the same
+  command.
+- The 300 and the 350 switch devices on in the order you set, and their player and volume keys
+  control the devices you chose for the activity.
+- Commands and sequences on the favourite keys of a 300 or a 350 come back when Freebeam reads the
+  remote.
+- Sync for the One and the 6xx no longer stops when a device has all its commands on keys, or has a
+  wait before an input that is shorter than the pause between keys.
+- The 5xx sends the codes of devices whose protocols use four or sixteen steps per digit, such as
+  Motorola, Cisco, Pace, Daewoo and Dreambox receivers. Freebeam left those commands out.
+- The 5xx waits before and after an input for the time you set. It added the pause between keys to
+  it.
+- You can save your own sound and picture pages for a 5xx, and Freebeam reads them back.
+- Pauses of more than 10 seconds at the end of an activity's start keep their length when Freebeam
+  reads the remote.
+- Freebeam reads back a channel number of fixed length as the number you entered, and keeps the
+  setting for the device.
+- Labels read from a Harmony One start with a capital I where they should. Freebeam showed "lnput"
+  for "Input".
+- Devices with an unusual carrier frequency, such as Bang & Olufsen, Revox and Kenwood at 455 kHz,
+  keep their commands when Freebeam reads the remote. The import of infrared files takes them too.
+- A DVD recorder with a VCR, or another player with inputs, comes back with its commands when
+  Freebeam reads the remote. Freebeam dropped the whole device.
+- Sync for the One and the 6xx no longer stops when none of a device's commands sits on a key, as
+  with many air conditioners and AV switches.
+- The One, the 6xx, the 300 and the 350 send the codes of the Hager 24 Bit protocol. Freebeam left
+  them out without telling you.
+- Commands that a device takes over the network or Bluetooth stay out of remotes that only send
+  infrared, and Freebeam gives you one note per device.
+- Command names with a space or a tab at the end no longer stop a Sync, and Freebeam finds a
+  protocol that the catalogue spells in another way.
+- Sync for the 300 and the 350 no longer stops at codes that end in a closing part, as Grundig,
+  Nokia, Finlux, Pace and Dreambox devices use. Power and input steps on the One and the 6xx send
+  that part as well.
+- A device whose commands all travel over the network or Bluetooth no longer takes one of the
+  places of a Harmony 600, 650, 700 or One.
+- Sync for a Harmony 600, 650 or 700 no longer stops when a device shows three commands on its
+  screen, as a Sagemcom recorder with DVR and Teletext does.
+- Sync works with devices of more than 250 commands. The One stopped, and a Harmony 650 lost the
+  names of the commands. Freebeam now keeps the commands on keys, in activities and in power steps
+  first, and tells you how many it leaves out.
+- Sync for the One no longer stops when an activity has more than nine pages of buttons.
+- The Harmony 5xx shows all the commands of a device on its screen. Freebeam stopped at 128.
+- The Harmony 5xx sends the commands of some Sagem and Mark Levinson devices whose codes the
+  catalogue states with too large a number. Power was among them.
+- The assistant for new activities forgets the devices you chose when you go back and pick another
+  kind of activity.
+- Freebeam names the inputs, long presses and favourite channels a remote cannot keep.
+- Sync for the One no longer stops at device names with Polish letters or œ, such as Głośnik, and
+  these devices keep their own icon.
+- Sync for the One no longer stops when a name is wider than its line, needs four lines or holds
+  two spaces in a row.
+- Sync for the One and the 6xx no longer stops when a device wants a key held down to change its
+  input, as some Grundig, Panasonic, Toshiba and Vizio TVs do. The remotes hold the key for the
+  time you set.
+- Some devices want the command of an input only when another input is active. The One, the 5xx
+  and the 6xx follow that now. Freebeam sent the command each time, and a TV could change its
+  channel.
+- The One, the 5xx and the 6xx switch inputs that a device reaches through several settings of its
+  own, and Freebeam reads them back.
+- A pause at the end of a device's power-on steps holds back the next command to that device on
+  the One and the 5xx.
+- Input menus with several key presses per step, with a key to step back or with a fixed first
+  input come back when Freebeam reads the remote.
+- Favourite channels with a key before the number, such as +100, stay favourites when Freebeam
+  reads a 5xx or a 6xx.
+- The power keys of a device on the One and the 6xx send their own command, as in Logitech's setups.
+  They ran the steps that switch the device on or off.
+- Sync for the 300 and the 350 no longer stops when a device lacks one of the ten digits.
+- Freebeam writes a plain letter or sign for one the remote cannot draw, such as the Turkish ı or
+  a curved apostrophe. The remote showed a question mark.
+- Sync for the One and the 6xx no longer stops when a TV needs more than 36 key presses to reach
+  an input.
+- Sync for the One no longer stops at commands whose names hold a sign such as № or ↔. The remote
+  shows No and <> instead.
+- The 300 and the 350 hold a key for the time you set when an activity picks an input.
+- Freebeam reads the number keys of a 300 or a 350 back for devices whose codes end in a closing
+  part, such as Grundig TVs. It kept ten extra commands named Code and a number.
+- The 300 and the 350 keep your favourite channels when the TV has a Home command, lacks a digit,
+  or needs a key before or several keys after the number. Channel 0 works as well.
+- Sync for the 300 and the 350 no longer stops at a wait of more than 25 seconds after switching
+  on, or at TVs that press their power key twice.
+- Freebeam reads a favourite channel of one digit back as a channel when the TV gives another name
+  to the same code.
+- A favourite channel stays a favourite when the device has another command with the code of a
+  digit.
+
+## [0.1.0] - 2026-12-14
 
 ### Added
 - Harmony One: its screens on a background picture. Under "On a background picture" the look

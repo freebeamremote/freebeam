@@ -31,7 +31,8 @@ Contact: https://github.com/freebeamremote/freebeam/issues
    under the GNU LGPL v3. Their own licenses apply to them and take precedence over this
    agreement. THIRD-PARTY-NOTICES.md in the repository above lists them with their
    licenses. Nothing in this agreement restricts the rights the LGPL gives you, including
-   the right to replace the LGPL libraries with modified versions.
+   the right to replace the LGPL libraries with modified versions and to reverse engineer
+   the Software to debug modifications to the LGPL components.
 
 6. Logitech
    Freebeam is an independent project. It is not affiliated with, endorsed by or sponsored
