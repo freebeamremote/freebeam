@@ -78,7 +78,7 @@ format. No server sits in between.
 
 | Remote | Status |
 |---|---|
-| Logitech Harmony Touch, Touch Plus, Ultimate, Ultimate One, Ultimate Home, Elite, 950 | Supported: backup, restore and sync |
+| Logitech Harmony Touch, Ultimate, Ultimate One, Ultimate Home, Elite, 950 | Supported: backup, restore and sync |
 | Logitech Harmony One, One+ | Supported: backup, restore and sync |
 | Logitech Harmony 600, 650, 665, 700 | Supported: backup, restore and sync |
 | Logitech Harmony 510, 515, 520, 522, 525, 550, 552, 555 | Supported: backup, restore and sync |
