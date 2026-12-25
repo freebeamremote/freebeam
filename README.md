@@ -6,10 +6,8 @@
 </h1>
 
 <p align="center">
-  <b>Offline sync for Logitech Harmony® remotes</b><br>
-  Native desktop software for Logitech Harmony remotes. No Logitech account needed to sync,
-  a full sync in about 20 seconds.<br>
-  macOS (Apple Silicon and Intel) and Windows 10/11.
+  <b>Program your Logitech Harmony® offline</b><br>
+  Edit activities, devices and buttons on a Mac or PC and sync over USB, without a Logitech account.
 </p>
 
 <p align="center">
@@ -24,111 +22,96 @@
   <img src="docs/screenshots/overview.png" width="860" alt="Freebeam: the overview page of a demo setup">
 </p>
 
-> **Public beta.** Make a backup before the first sync. Bug reports go to the
+> **Freebeam is still in beta.** Make a backup before your first sync and report bugs in the
 > [issues](https://github.com/freebeamremote/freebeam/issues).
 
-## Why this exists
+## New in 0.2.0
 
-Logitech still runs the servers for its Logitech Harmony remotes. The software that talks to them got old:
+- Twelve more models: Harmony 510 to 555, 600, 650, 665 and 700
+- Move your setup to a different remote, for example from a Touch to a 555 or from a One to a 650
+- Demo mode for every supported model, no remote needed
+- Syncing the Harmony One now works on Windows
+- Repair for a remote whose cable came out while Freebeam was writing
 
-- **On a Mac** the official app is an Intel build from January 2022. On Apple Silicon it runs
-  only through Rosetta 2, and Apple has announced that macOS 27 is the last release with full
-  Rosetta support.
-- **On Windows** the official app is a shell around Microsoft Silverlight, which lost all
-  support on 12 October 2021.
-- **Both** load their interface from Logitech's servers and need an online account. Every
-  change goes through the cloud, it takes a while, and during server outages no remote could
-  sync at all.
-
-Freebeam skips that round trip. It builds the remote's configuration on the computer and writes
-it straight over USB, with its own implementation of the USB protocol and the configuration
-format. No server sits in between.
+All changes are in the [changelog](CHANGELOG.md).
 
 ## Features
 
-**Edit everything the remote does**
-- Activities: start and power-off order, inputs, device roles, keys on a picture of the remote,
-  touch-screen buttons, sequences (macros), screen order, duplicate an activity
-- Devices: power settings, inputs, delays, command repeats, channel numbers, device versions,
-  replace a device and keep its setup, learn commands from the original remote (IR learning,
-  experimental)
-- Favorite channels with custom logos, remote language, background pictures, country and time
-  zone
-- Firmware updates from a firmware file
-- Set up a remote step by step: connect, add devices, create activities, sync
+**Activities and devices**
+- Activities: power-on and power-off order, inputs, roles, order on the screen, duplicating
+- Buttons, assigned on a drawing of the remote, including the ones on the touchscreen
+- Sequences of up to 25 commands and delays on one button
+- Devices: power, inputs, delays, command repeats, channel numbers, replacing a device without
+  losing its setup
+- Commands learned from the original remote (experimental)
+- Favorite channels with your own logos
 
-**Sync and safety**
-- Sync over USB in about 20 seconds, measured on a Logitech Harmony Touch
-- The app writes only what changed. Undo and redo for every step, and a list of pending changes
-  before every sync
-- A consistency check refuses a configuration with broken references before anything reaches
-  the remote
-- Backups read the complete configuration from the remote itself. Each backup is one ZIP file
-  with a SHA-256 checksum of every part; the app checks it before any restore
-- Changes made in the remote's own menus are picked up on connect and kept
+**Syncing and backups**
+- About 20 seconds for a full sync, measured on a Harmony Touch
+- Undo and redo for every change, plus a list of pending changes
+- A configuration with broken references isn't synced
+- Backups as a ZIP file with checksums
+- Changes made on the remote itself are picked up when you connect it
+- Set up a new or erased remote, from scratch or from a backup
+- Firmware updates from a file
 
-**Comfort**
-- 13 languages: English, German, French, Spanish, Dutch, Italian, Danish, Swedish, Finnish,
-  Portuguese, Polish, Norwegian and Russian
-- Drag and drop in every list, multi-select for touch buttons, a short "Undo" note instead of
-  "Are you sure?" dialogs for anything Undo can bring back
-- Connects by itself when the remote is plugged in
+**Looks**
+- Harmony One: 18 looks, 20 background pictures, your own photos
+- Touch, Ultimate, Ultimate One, Ultimate Home, Elite and 950: 19 icon packs
+
+The app comes in 13 languages: English, German, French, Spanish, Dutch, Italian, Danish, Swedish,
+Finnish, Portuguese, Polish, Norwegian and Russian.
 
 ## Supported remotes
 
-| Remote | Status |
+| Logitech Harmony | Status |
 |---|---|
-| Logitech Harmony Touch, Ultimate, Ultimate One, Ultimate Home, Elite, 950 | Supported: backup, restore and sync |
-| Logitech Harmony One, One+ | Supported: backup, restore and sync |
-| Logitech Harmony 600, 650, 665, 700 | Supported: backup, restore and sync |
-| Logitech Harmony 510, 515, 520, 522, 525, 550, 552, 555 | Supported: backup, restore and sync |
-| Logitech Harmony 300, 350 | Supported: backup, restore and sync |
-| Logitech Harmony 200 | Recognized only, no sync yet |
-| Logitech Harmony Home Control, Smart Control | View only: these sync through their hub, not over USB |
+| Touch, Ultimate, Ultimate One, Ultimate Home, Elite, 950 | Supported |
+| One, One+ | Supported |
+| 600, 650, 665, 700 | Supported |
+| 510, 515, 520, 522, 525, 550, 552, 555, Harmony for Xbox 360 | Supported |
+| 300, 350 | Supported |
+| 200 | Recognized, no sync yet |
+| Home Control, Smart Control | View only, syncing goes through the hub |
 
-Something wrong on your remote? Open an
-[issue](https://github.com/freebeamremote/freebeam/issues) with the model name, and I fix it.
+Supported means backup, restore and sync. Something not working on your model?
+[Tell me](https://github.com/freebeamremote/freebeam/issues) which one you have and I'll look into it.
 
 ## Screenshots
 
 | | |
 |---|---|
-| ![Keys of an activity](docs/screenshots/activity.png) | ![Device settings](docs/screenshots/device.png) |
-| ![Touch buttons](docs/screenshots/touch.png) | ![Backups](docs/screenshots/backups.png) |
+| ![Buttons of an activity](docs/screenshots/activity.png) | ![Device settings](docs/screenshots/device.png) |
+| ![Screen buttons](docs/screenshots/touch.png) | ![Backups](docs/screenshots/backups.png) |
 
 ## Download
 
-The [website](https://freebeamremote.github.io/#download) starts the download for each system
-directly. All files and older versions are on the
-[Releases page](https://github.com/freebeamremote/freebeam/releases).
-
 | System | File |
 |---|---|
-| macOS 12 or newer, Apple Silicon (M1 and later) | [Freebeam-0.2.0-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-macOS-arm64.dmg) |
-| macOS 12 or newer, Intel | [Freebeam-0.2.0-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-macOS-x86_64.dmg) |
+| macOS 12 or later, Apple Silicon (M1 and later) | [Freebeam-0.2.0-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-macOS-arm64.dmg) |
+| macOS 12 or later, Intel | [Freebeam-0.2.0-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-macOS-x86_64.dmg) |
 | Windows 10 or 11, 64-bit | [Freebeam-0.2.0-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-Windows-x64.zip) |
 
-Every file name carries its version. Each release lists the SHA-256 checksum of every file.
-Also needed: the USB cable of the remote.
+Older versions and SHA-256 checksums are on the
+[releases page](https://github.com/freebeamremote/freebeam/releases). You also need a USB cable for
+the remote.
 
 ## Install
 
-Freebeam is not signed by Apple or Microsoft. To open it the first time:
+Freebeam isn't signed with Apple or Microsoft, so your system will warn you the first time you open it.
 
 ### macOS
 
-The easiest way: open the `.dmg` and double-click **Install Freebeam.command**. It copies
-Freebeam into Applications, removes the quarantine flag from that copy and opens the app. It
-uses no network and touches nothing but `Freebeam.app`. "Read me first.txt" in the same window
-explains both ways. If macOS blocks **Install Freebeam.command** too, click **Open Anyway** in
-**System Settings → Privacy & Security**, or use the `xattr` line below.
+Open the `.dmg` and double-click **Install Freebeam.command**. The script copies Freebeam to the
+Applications folder, removes the quarantine flag and starts the app. If macOS blocks the script,
+click **Open Anyway** under **System Settings > Privacy & Security**, or use the `xattr` command below.
 
-To install by hand:
+To do it by hand:
 
-1. Open the `.dmg` and drag **Freebeam** into **Applications**.
-2. Open it. macOS says it cannot check the app.
-3. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
-   On macOS 12 to 14, a right-click on the app, **Open**, then **Open** again works as well.
+1. Open the `.dmg` and drag Freebeam to the Applications folder.
+2. Open Freebeam. macOS says it can't verify the app.
+3. Go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. Up to
+   macOS 14 you can also right-click the app and choose **Open**.
 
 Or remove the quarantine flag in Terminal:
 
@@ -136,10 +119,8 @@ Or remove the quarantine flag in Terminal:
 xattr -dr com.apple.quarantine "/Applications/Freebeam.app"
 ```
 
-Or download and install in Terminal. A file that `curl` downloads carries no quarantine flag,
-so macOS opens the app without the warning. `$(uname -m)` picks the Apple Silicon or Intel
-build. The website always shows this command for the newest version. Quit Freebeam first:
-the command replaces the installed copy.
+Or download and install everything in Terminal. Files downloaded with `curl` don't get a quarantine
+flag. Quit Freebeam first, because the command replaces the installed version:
 
 ```bash
 hdiutil detach -quiet /tmp/freebeam-dmg 2>/dev/null
@@ -154,59 +135,60 @@ open /Applications/Freebeam.app
 
 ### Windows
 
-1. Unzip the file into a folder, for example `C:\Program Files\Freebeam`.
+1. Unzip the file.
 2. Start `Freebeam.exe`.
-3. SmartScreen shows "Windows protected your PC". Click **More info**, then **Run anyway**.
+3. If SmartScreen says "Windows protected your PC", click **More info** and then **Run anyway**.
 
 ## First steps
 
-1. Plug in the remote. The app connects by itself.
-2. Open **Backups** in the sidebar and click **Create backup**. It takes about a minute and keeps a way back.
-3. Edit the setup. Changes wait in the pending list.
+1. Plug in the remote. Freebeam connects by itself.
+2. Open **Backups** in the sidebar and click **Create backup**. It takes about a minute.
+3. Make your changes.
 4. Click **Sync**.
 
 ## FAQ
 
-**Is a Logitech account needed?**
-Not for editing and syncing. A Logitech sign-in is needed for one thing: looking up a device
-model the app has not seen yet, because the device database lives on Logitech's servers. The app
-keeps what it fetched in a local database on the computer. Without a sign-in, commands can still
-be learned from the original remote.
+**Do I need a Logitech account?**
+Not for editing and syncing. You only need one if you want Freebeam to download a new device from
+Logitech's database. After that, the device is stored on your computer. Without an account, you can
+use an `.ir` file (Flipper Zero, IRDB) or learn the commands from the original remote (experimental).
 
-**Did Logitech shut down the servers?**
-No. Logitech still runs them. Freebeam does not need them for editing and syncing.
+**Why not use Logitech's software?**
+The Mac app is an Intel build from January 2022 and needs Rosetta 2 on Apple Silicon. Apple says
+macOS 27 is the last version with full Rosetta support. The Windows app runs on Microsoft
+Silverlight, which has been out of support since 12 October 2021. Both need an online account and
+send every change through the cloud. Logitech's servers are still running, but when they have an
+outage you can't sync.
 
-**Can this break a remote?**
-Backup and sync run on a Logitech Harmony Touch every day. The app checks every configuration
-before it writes and reads it back afterwards. Software can still have bugs,
-so make a backup before the first sync. Use at your own risk.
+**Can this break my remote?**
+Freebeam checks every configuration before writing it, and it can restore a backup. I still can't
+rule out bugs, so make a backup before your first sync. Use it at your own risk.
 
-**Can the remote go back to Logitech's software?**
-Yes. Logitech's software keeps its own copy of the setup in the Logitech account and does not see
-changes made in Freebeam. A later sync from Logitech's software can overwrite them.
+**Can I go back to Logitech's software later?**
+Yes. But Logitech's software doesn't know about the changes you made in Freebeam. If you sync with
+it, it can overwrite them.
 
-**Does the app ship Logitech firmware, pictures or device data?**
-No. The download contains Freebeam's own code and drawings. The device database stays on the
-computer and holds only what the app fetched with the user's own sign-in.
+**Are any Logitech files included?**
+No, the download contains no Logitech firmware, images or device data. The app only downloads device
+data after you sign in to Logitech, and stores it on your computer.
 
-**Why is the source code closed?**
-The license is not decided yet. Until then, only the finished app is published.
+**Is Freebeam open source?**
+Not so far. I haven't decided on a license yet.
 
-**Does a donation unlock anything?**
-No, everyone gets the same app. Donations on [Ko-fi](https://ko-fi.com/knutwurst) buy further
-Logitech Harmony models for testing, so more of them are confirmed on hardware.
+**Is there a Linux version?**
+No, not yet.
 
-**Linux?**
-Not yet.
+**How do I report a bug?**
+Open an [issue](https://github.com/freebeamremote/freebeam/issues) with your remote model, your
+system and what happened. The log file helps too: **Help > Show Log Folder**. Check it for anything
+private before you attach it.
 
-**Where do bug reports go?**
-To the [issues](https://github.com/freebeamremote/freebeam/issues), with the remote model, the
-system and what happened. **Help → Show Log Folder** in the app opens the log file; it helps to
-attach it after checking it for anything private.
+## Donate
 
-## Support the project
+Everyone gets the same app, whether they donate or not. I use the money to buy more Harmony models
+for testing.
 
-[![Donate on Ko-fi](https://img.shields.io/badge/Ko--fi-Donate-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/knutwurst)
+[![Donate on Ko-fi](https://img.shields.io/badge/Ko--fi-Donate-22c55e?logo=ko-fi&logoColor=white&labelColor=0b1424)](https://ko-fi.com/knutwurst)
 
 ## Legal
 
