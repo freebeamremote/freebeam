@@ -88,9 +88,9 @@ Supported means backup, restore and sync. Something not working on your model?
 
 | System | File |
 |---|---|
-| macOS 12 or later, Apple Silicon (M1 and later) | [Freebeam-0.2.0-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-macOS-arm64.dmg) |
-| macOS 12 or later, Intel | [Freebeam-0.2.0-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-macOS-x86_64.dmg) |
-| Windows 10 or 11, 64-bit | [Freebeam-0.2.0-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-Windows-x64.zip) |
+| macOS 12 or later, Apple Silicon (M1 and later) | [Freebeam-0.2.1-macOS-arm64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.2.1/Freebeam-0.2.1-macOS-arm64.dmg) |
+| macOS 12 or later, Intel | [Freebeam-0.2.1-macOS-x86_64.dmg](https://github.com/freebeamremote/freebeam/releases/download/v0.2.1/Freebeam-0.2.1-macOS-x86_64.dmg) |
+| Windows 10 or 11, 64-bit | [Freebeam-0.2.1-Windows-x64.zip](https://github.com/freebeamremote/freebeam/releases/download/v0.2.1/Freebeam-0.2.1-Windows-x64.zip) |
 
 Older versions and SHA-256 checksums are on the
 [releases page](https://github.com/freebeamremote/freebeam/releases). You also need a USB cable for
@@ -125,7 +125,7 @@ flag. Quit Freebeam first, because the command replaces the installed version:
 ```bash
 hdiutil detach -quiet /tmp/freebeam-dmg 2>/dev/null
 curl -fL -o /tmp/Freebeam.dmg \
-  "https://github.com/freebeamremote/freebeam/releases/download/v0.2.0/Freebeam-0.2.0-macOS-$(uname -m).dmg" &&
+  "https://github.com/freebeamremote/freebeam/releases/download/v0.2.1/Freebeam-0.2.1-macOS-$(uname -m).dmg" &&
 hdiutil attach -nobrowse -quiet -mountpoint /tmp/freebeam-dmg /tmp/Freebeam.dmg &&
 rm -rf /Applications/Freebeam.app &&
 ditto /tmp/freebeam-dmg/Freebeam.app /Applications/Freebeam.app &&

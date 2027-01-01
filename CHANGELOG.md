@@ -2,6 +2,16 @@
 
 All notable changes to Freebeam. Versions follow [semantic versioning](https://semver.org/).
 
+## [0.2.1] - 2027-01-01
+
+### Fixed
+- "Add It as My Own Device" adds the device. Freebeam stopped with "This change is not possible"
+  before, whatever you chose in the wizard.
+
+### Changed
+- The Harmony Touch Plus is listed as Harmony Ultimate, the name Logitech sells it under. Setups
+  saved for it still open.
+
 ## [0.2.0] - 2026-12-23
 
 ### Added
